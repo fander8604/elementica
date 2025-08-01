@@ -1,16 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { elements } from '@/lib/elements';
 import Link from 'next/link';
-import { ArrowLeft, BrainCircuit, Loader2, Share2 } from 'lucide-react';
+import { ArrowLeft, BrainCircuit, Loader2 } from 'lucide-react';
 import { getChemicalFormula } from '@/ai/flows/get-chemical-formula';
-import { getChemicalDiagram } from '@/ai/flows/get-chemical-diagram';
 import { useToast } from '@/hooks/use-toast';
 
 const AVOGADRO_CONSTANT = 6.02214076e23;
@@ -67,10 +65,7 @@ export default function ChemistryCalculatorPage() {
   
   const [substanceName, setSubstanceName] = useState('Água');
   const [isGeneratingFormula, setIsGeneratingFormula] = useState(false);
-  const [isGeneratingDiagram, setIsGeneratingDiagram] = useState(false);
-  const [diagramUrl, setDiagramUrl] = useState('');
-  const [lastCalculatedSubstance, setLastCalculatedSubstance] = useState('Água');
-
+  
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState('molar-mass');
 
@@ -79,7 +74,6 @@ export default function ChemistryCalculatorPage() {
     setFormula(newFormula);
     const newMolarMass = calculateMolarMass(newFormula);
     setMolarMass(newMolarMass);
-    setDiagramUrl(''); // Reset diagram when formula changes
   };
   
   const handleMassChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -107,7 +101,6 @@ export default function ChemistryCalculatorPage() {
       const result = await getChemicalFormula({ substanceName });
       const newFormula = result.chemicalFormula;
       handleFormulaChange(newFormula);
-      setLastCalculatedSubstance(substanceName);
       setActiveTab('molar-mass'); // Switch to molar mass tab after getting the formula
     } catch (error) {
       console.error('Failed to get chemical formula:', error);
@@ -118,28 +111,6 @@ export default function ChemistryCalculatorPage() {
       });
     } finally {
       setIsGeneratingFormula(false);
-    }
-  };
-
-  const handleGenerateDiagram = async () => {
-    if (!formula || !calculateMolarMass(formula)) return;
-    setIsGeneratingDiagram(true);
-    setDiagramUrl('');
-    try {
-      const result = await getChemicalDiagram({ 
-        chemicalFormula: formula, 
-        substanceName: lastCalculatedSubstance || formula 
-      });
-      setDiagramUrl(result.diagramDataUri);
-    } catch (error) {
-      console.error('Failed to generate diagram:', error);
-      toast({
-        title: 'Erro',
-        description: 'Não foi possível gerar o diagrama para esta fórmula.',
-        variant: 'destructive',
-      });
-    } finally {
-      setIsGeneratingDiagram(false);
     }
   };
 
@@ -212,7 +183,6 @@ export default function ChemistryCalculatorPage() {
                       value={formula}
                       onChange={(e) => {
                         handleFormulaChange(e.target.value);
-                        setLastCalculatedSubstance(''); // Clear substance name if formula is manually changed
                       }}
                       className="mt-1 text-lg"
                     />
@@ -227,25 +197,6 @@ export default function ChemistryCalculatorPage() {
                           </p>
                         </CardContent>
                       </Card>
-                      <Button onClick={handleGenerateDiagram} className="w-full" disabled={isGeneratingDiagram}>
-                        {isGeneratingDiagram ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Share2 className="mr-2 h-4 w-4" />}
-                        Gerar Diagrama da Molécula
-                      </Button>
-                      {isGeneratingDiagram && (
-                        <div className="flex justify-center items-center p-4">
-                           <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                        </div>
-                      )}
-                      {diagramUrl && (
-                        <Card>
-                          <CardContent className="p-4 flex flex-col items-center">
-                             <p className="text-sm text-muted-foreground mb-2 self-start">Diagrama da Estrutura 2D</p>
-                             <div className="bg-white rounded-md p-2">
-                                <Image src={diagramUrl} alt={`Diagrama de ${formula}`} width={400} height={200} className="object-contain" />
-                             </div>
-                          </CardContent>
-                        </Card>
-                      )}
                     </div>
                   ) : (
                     <div className="text-red-500 text-sm pt-2">Fórmula inválida. Use a capitalização correta (ex: NaCl, não nacl). Fórmulas com parênteses não são suportadas.</div>
