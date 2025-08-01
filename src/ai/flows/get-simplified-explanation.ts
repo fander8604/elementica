@@ -36,7 +36,6 @@ const prompt = ai.definePrompt({
   name: 'simplifiedExplanationPrompt',
   input: {schema: SimplifiedExplanationInputSchema},
   output: {schema: SimplifiedExplanationOutputSchema},
-  model: googleAI.model('gemini-pro'),
   prompt: `Você é um professor de ciências especialista em explicar conceitos complexos de química de forma simples.
 
   Seu objetivo é fornecer uma explicação simplificada de um elemento, tornando fácil para um leigo entender suas propriedades e usos.
