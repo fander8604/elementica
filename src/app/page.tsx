@@ -17,7 +17,7 @@ export default function Home() {
             </p>
         </div>
         <div className="flex-1 flex justify-end">
-          <div className="relative w-28 h-12 group">
+          <div className="relative w-28 h-12 group transition-all duration-300 hover:[filter:drop-shadow(0_0_4px_hsl(var(--accent)))]">
             <div className="octagon absolute inset-0 bg-cyan-500/20 group-hover:bg-cyan-500/30 transition-colors duration-300"></div>
             <Button asChild variant="ghost" className="w-full h-full relative z-10">
               <Link href="/calculator">
