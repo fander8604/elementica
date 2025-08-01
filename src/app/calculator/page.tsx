@@ -7,7 +7,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { elements } from '@/lib/elements';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, BrainCircuit, Loader2 } from 'lucide-react';
+import { getChemicalFormula } from '@/ai/flows/get-chemical-formula';
+import { useToast } from '@/hooks/use-toast';
 
 const AVOGADRO_CONSTANT = 6.02214076e23;
 
@@ -71,14 +73,19 @@ export default function ChemistryCalculatorPage() {
   const [massInGrams, setMassInGrams] = useState('1');
   const [moles, setMoles] = useState('');
   const [molecules, setMolecules] = useState('');
+  
+  const [substanceName, setSubstanceName] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const { toast } = useToast();
+  const [activeTab, setActiveTab] = useState('molar-mass');
 
-  const handleFormulaChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newFormula = e.target.value;
+
+  const handleFormulaChange = (newFormula: string) => {
     setFormula(newFormula);
     const newMolarMass = calculateMolarMass(newFormula);
     setMolarMass(newMolarMass);
   };
-
+  
   const handleMassChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setMassInGrams(e.target.value);
   };
@@ -97,6 +104,26 @@ export default function ChemistryCalculatorPage() {
     }
   };
 
+  const handleGenerateFormula = async () => {
+    if (!substanceName) return;
+    setIsGenerating(true);
+    try {
+      const result = await getChemicalFormula({ substanceName });
+      const newFormula = result.chemicalFormula;
+      handleFormulaChange(newFormula);
+      setActiveTab('molar-mass'); // Switch to molar mass tab after getting the formula
+    } catch (error) {
+      console.error('Failed to get chemical formula:', error);
+      toast({
+        title: 'Erro',
+        description: 'Não foi possível encontrar a fórmula. Verifique o nome e tente novamente.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
   return (
     <main className="flex min-h-screen flex-col items-center p-4 sm:p-8 md:p-12 font-body bg-background">
        <div className="w-full max-w-2xl mx-auto">
@@ -112,14 +139,50 @@ export default function ChemistryCalculatorPage() {
         <Card className="w-full">
           <CardHeader>
             <CardTitle className="text-3xl font-bold font-headline text-primary">Calculadora Química</CardTitle>
-            <CardDescription>Calcule massa molar, mols e mais.</CardDescription>
+            <CardDescription>Calcule massa molar, mols, fórmulas e mais.</CardDescription>
           </CardHeader>
           <CardContent>
-            <Tabs defaultValue="molar-mass" className="w-full">
-              <TabsList className="grid w-full grid-cols-2">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="formula-dictionary">Dicionário</TabsTrigger>
                 <TabsTrigger value="molar-mass">Massa Molar</TabsTrigger>
-                <TabsTrigger value="mole-conversions">Conversões de Mol</TabsTrigger>
+                <TabsTrigger value="mole-conversions">Conversões</TabsTrigger>
               </TabsList>
+
+              <TabsContent value="formula-dictionary" className="mt-6">
+                <div className="space-y-4">
+                  <div>
+                    <label htmlFor="substance-name-input" className="text-sm font-medium text-muted-foreground">
+                      Nome da Substância
+                    </label>
+                    <Input
+                      id="substance-name-input"
+                      placeholder="Ex: Água, Glicose, Ácido Sulfúrico"
+                      value={substanceName}
+                      onChange={(e) => setSubstanceName(e.target.value)}
+                      className="mt-1 text-lg"
+                      onKeyUp={(e) => e.key === 'Enter' && handleGenerateFormula()}
+                    />
+                     <p className="text-xs text-muted-foreground mt-2">Não sabe a fórmula? Deixe que a IA encontre para você!</p>
+                  </div>
+                  <Button onClick={handleGenerateFormula} className="w-full" disabled={isGenerating || !substanceName}>
+                    {isGenerating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <BrainCircuit className="mr-2 h-4 w-4" />}
+                    Gerar Fórmula
+                  </Button>
+                   {formula && calculateMolarMass(formula) && (
+                     <Card className="bg-secondary/50 dark:bg-secondary/30">
+                       <CardContent className="p-4">
+                         <p className="text-sm text-muted-foreground">Fórmula Gerada</p>
+                         <p className="text-3xl font-bold text-foreground">
+                           {formula}
+                         </p>
+                       </CardContent>
+                     </Card>
+                   )}
+                </div>
+              </TabsContent>
+
+
               <TabsContent value="molar-mass" className="mt-6">
                 <div className="space-y-4">
                   <div>
@@ -128,7 +191,7 @@ export default function ChemistryCalculatorPage() {
                       id="formula-input"
                       placeholder="Ex: H2O, C6H12O6"
                       value={formula}
-                      onChange={handleFormulaChange}
+                      onChange={(e) => handleFormulaChange(e.target.value)}
                       className="mt-1 text-lg"
                     />
                   </div>
@@ -150,12 +213,12 @@ export default function ChemistryCalculatorPage() {
                 <div className="space-y-6">
                   <div>
                     <label className="text-sm font-medium text-muted-foreground">
-                      Primeiro, insira uma fórmula na aba "Massa Molar".
+                      Fórmula Química
                     </label>
                     <Input
-                      placeholder="Fórmula"
+                      placeholder="Insira a fórmula na aba anterior"
                       value={formula}
-                      onChange={handleFormulaChange}
+                      onChange={(e) => handleFormulaChange(e.target.value)}
                       className="mt-1 text-lg bg-muted"
                     />
                      {molarMass !== null && molarMass > 0 ? (
@@ -177,7 +240,7 @@ export default function ChemistryCalculatorPage() {
                     />
                   </div>
                   <Button onClick={handleCalculateMoles} className="w-full" disabled={!molarMass || !massInGrams}>
-                    Calcular
+                    Calcular Mols e Moléculas
                   </Button>
                   {(moles || molecules) && (
                      <Card className="bg-secondary/50 dark:bg-secondary/30">
