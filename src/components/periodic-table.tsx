@@ -49,7 +49,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
         focus:[filter:drop-shadow(0_0_4px_hsl(var(--accent)))]
       `}
       onClick={() => onSelect(element)}
-      aria-label={`Select ${element.name}`}
+      aria-label={`Selecionar ${element.name}`}
     >
       <div className={`octagon w-full h-full absolute ${colorClass} transition-all duration-300`} />
       <div className="relative w-full h-full flex flex-col items-center justify-center text-center">

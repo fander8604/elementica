@@ -28,10 +28,10 @@ export default function SimplifiedExplanation({ element }: SimplifiedExplanation
       });
       setExplanation(result.simplifiedExplanation);
     } catch (error) {
-      console.error('Failed to get explanation:', error);
+      console.error('Falha ao obter explicação:', error);
       toast({
-        title: 'Error',
-        description: 'Could not generate a simplified explanation. Please try again.',
+        title: 'Erro',
+        description: 'Não foi possível gerar uma explicação simplificada. Por favor, tente novamente.',
         variant: 'destructive',
       });
     } finally {
@@ -47,7 +47,7 @@ export default function SimplifiedExplanation({ element }: SimplifiedExplanation
         ) : (
           <Sparkles className="mr-2 h-4 w-4" />
         )}
-        Explain Like I'm 12
+        Me explique como se eu tivesse 12 anos
       </Button>
       {isLoading && (
         <div className="flex items-center justify-center p-4">

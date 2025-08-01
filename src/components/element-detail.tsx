@@ -30,7 +30,7 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
             {element.atomicNumber}. {element.name} ({element.symbol})
           </DialogTitle>
           <DialogDescription>
-            Atomic Mass: {element.atomicMass}
+            Massa Atômica: {element.atomicMass}
           </DialogDescription>
         </DialogHeader>
         <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 p-6 pt-2 overflow-hidden">
@@ -40,9 +40,9 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
           <div className="flex flex-col overflow-hidden">
             <Tabs defaultValue="history" className="w-full flex-1 flex flex-col">
               <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="history">History</TabsTrigger>
-                <TabsTrigger value="bonding">Bonding</TabsTrigger>
-                <TabsTrigger value="simple">In Other Words</TabsTrigger>
+                <TabsTrigger value="history">História</TabsTrigger>
+                <TabsTrigger value="bonding">Ligações</TabsTrigger>
+                <TabsTrigger value="simple">Em outras palavras</TabsTrigger>
               </TabsList>
               <ScrollArea className="flex-1 mt-2 pr-4">
                 <TabsContent value="history" className="text-sm text-muted-foreground">

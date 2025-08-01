@@ -8,7 +8,7 @@ export default function Home() {
           Elementica
         </h1>
         <p className="text-muted-foreground mt-2 text-lg">
-          The modern, interactive periodic table.
+          A tabela periódica moderna e interativa.
         </p>
       </header>
       <PeriodicTable />

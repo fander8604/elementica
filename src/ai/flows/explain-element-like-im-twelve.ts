@@ -12,16 +12,16 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const ExplainElementLikeImTwelveInputSchema = z.object({
-  elementName: z.string().describe('The name of the element to explain.'),
-  elementHistory: z.string().describe('The detailed history of the element.'),
-  bondingExamples: z.string().describe('Examples of atomic bonding for the element.'),
+  elementName: z.string().describe('O nome do elemento a ser explicado.'),
+  elementHistory: z.string().describe('A história detalhada do elemento.'),
+  bondingExamples: z.string().describe('Exemplos de ligações atômicas para o elemento.'),
 });
 export type ExplainElementLikeImTwelveInput = z.infer<typeof ExplainElementLikeImTwelveInputSchema>;
 
 const ExplainElementLikeImTwelveOutputSchema = z.object({
   simplifiedExplanation: z
     .string()
-    .describe('A simplified explanation of the element tailored for a 12-year-old.'),
+    .describe('Uma explicação simplificada do elemento, adaptada para uma criança de 12 anos.'),
 });
 export type ExplainElementLikeImTwelveOutput = z.infer<typeof ExplainElementLikeImTwelveOutputSchema>;
 
@@ -35,16 +35,16 @@ const prompt = ai.definePrompt({
   name: 'explainElementLikeImTwelvePrompt',
   input: {schema: ExplainElementLikeImTwelveInputSchema},
   output: {schema: ExplainElementLikeImTwelveOutputSchema},
-  prompt: `You are an expert science teacher specializing in explaining complex chemistry concepts to 12-year-old students.
+  prompt: `Você é um professor de ciências especialista em explicar conceitos complexos de química para alunos de 12 anos.
 
-  Your goal is to provide a simplified explanation of an element, making it easy for a young student to understand its properties and uses.
-  Use the provided information about the element's history and bonding examples to create your explanation.
+  Seu objetivo é fornecer uma explicação simplificada de um elemento, tornando fácil para um jovem estudante entender suas propriedades e usos.
+  Use as informações fornecidas sobre a história do elemento e os exemplos de ligações para criar sua explicação.
 
-  Element Name: {{{elementName}}}
-  Element History: {{{elementHistory}}}
-  Bonding Examples: {{{bondingExamples}}}
+  Nome do Elemento: {{{elementName}}}
+  História do Elemento: {{{elementHistory}}}
+  Exemplos de Ligações: {{{bondingExamples}}}
 
-  Please provide a simplified explanation tailored for a 12-year-old.
+  Por favor, forneça uma explicação simplificada adaptada para uma criança de 12 anos.
 `,
 });
 
