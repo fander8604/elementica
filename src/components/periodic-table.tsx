@@ -44,7 +44,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
       style={gridPosition}
       className={`octagon group h-12 w-12 p-1 flex flex-col items-center relative
         transition-all duration-300 ease-in-out transform
-        hover:scale-150 hover:z-10 focus:scale-150 focus:z-10 focus:outline-none
+        hover:scale-[1.75] hover:z-10 focus:scale-[1.75] focus:z-10 focus:outline-none
         [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.2))]
         dark:[filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.5))]
         hover:[filter:drop-shadow(0_0_10px_hsl(var(--accent)))_drop-shadow(0_2px_4px_rgba(0,0,0,0.2))]
@@ -56,15 +56,20 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
       aria-label={`Select ${element.name}`}
     >
       <div className="flex flex-col h-full w-full items-center justify-center">
-        <div className="text-[8px] font-bold">{element.atomicNumber}</div>
+        <div className="text-[8px] font-bold group-hover:opacity-0 group-focus:opacity-0 transition-opacity">
+            {element.atomicNumber}
+        </div>
         <div className="flex-1 flex flex-col items-center justify-center">
-          <div className="text-lg font-bold leading-none mt-1">{element.symbol}</div>
+          <div className="text-lg font-bold leading-none group-hover:opacity-0 group-focus:opacity-0 transition-opacity">
+            {element.symbol}
+          </div>
         </div>
-        <div className="text-[7px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity self-center truncate w-full text-center">
-          {element.name}
-        </div>
-        <div className="text-[7px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity self-center h-3">
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-1 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">
+          <div className="text-[8px] font-bold">{element.atomicNumber}</div>
+          <div className="text-[7px] font-bold text-center leading-tight truncate w-full mt-1">{element.name}</div>
+          <div className="text-[7px] mt-0.5">
             {typeof element.atomicMass === 'string' ? element.atomicMass : element.atomicMass.toFixed(3)}
+          </div>
         </div>
       </div>
     </Button>
