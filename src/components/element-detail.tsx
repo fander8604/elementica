@@ -45,7 +45,7 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
                 <TabsTrigger value="overview">Visão Geral</TabsTrigger>
                 <TabsTrigger value="history">História</TabsTrigger>
                 <TabsTrigger value="bonding">Ligações</TabsTrigger>
-                <TabsTrigger value="simple">Em outras palavras</TabsTrigger>
+                <TabsTrigger value="simple">Outras Palavras</TabsTrigger>
               </TabsList>
               <ScrollArea className="mt-2 pr-4">
                 <TabsContent value="overview" className="text-sm text-muted-foreground space-y-4">
