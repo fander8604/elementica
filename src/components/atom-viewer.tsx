@@ -48,14 +48,45 @@ const AtomViewer: React.FC<{ element: ElementData }> = ({ element }) => {
     scene.add(group);
 
     // Nucleus
-    const nucleusGeometry = new THREE.SphereGeometry(1, 32, 32);
-    const nucleusMaterial = new THREE.MeshStandardMaterial({
+    const nucleusGroup = new THREE.Group();
+    group.add(nucleusGroup);
+
+    const protonGeometry = new THREE.SphereGeometry(0.3, 16, 16);
+    const protonMaterial = new THREE.MeshStandardMaterial({
       color: 'hsl(var(--primary))',
       roughness: 0.5,
       metalness: 0.2,
     });
-    const nucleus = new THREE.Mesh(nucleusGeometry, nucleusMaterial);
-    group.add(nucleus);
+    const neutronGeometry = new THREE.SphereGeometry(0.3, 16, 16);
+    const neutronMaterial = new THREE.MeshStandardMaterial({
+      color: '#888888',
+      roughness: 0.5,
+      metalness: 0.2,
+    });
+
+    const numProtons = element.atomicNumber;
+    const mass = typeof element.atomicMass === 'string' 
+      ? parseInt(element.atomicMass.replace(/[()]/g, '')) 
+      : element.atomicMass;
+    const numNeutrons = Math.round(mass) - numProtons;
+
+    const nucleusRadius = 1;
+    const particleRadius = nucleusRadius * Math.pow(numProtons + numNeutrons, 1/3) / 4;
+
+
+    for (let i = 0; i < numProtons; i++) {
+      const proton = new THREE.Mesh(protonGeometry, protonMaterial);
+      const [x, y, z] = [(Math.random() - 0.5) * particleRadius, (Math.random() - 0.5) * particleRadius, (Math.random() - 0.5) * particleRadius];
+      proton.position.set(x, y, z);
+      nucleusGroup.add(proton);
+    }
+    for (let i = 0; i < numNeutrons; i++) {
+      const neutron = new THREE.Mesh(neutronGeometry, neutronMaterial);
+      const [x, y, z] = [(Math.random() - 0.5) * particleRadius, (Math.random() - 0.5) * particleRadius, (Math.random() - 0.5) * particleRadius];
+      neutron.position.set(x, y, z);
+      nucleusGroup.add(neutron);
+    }
+
 
     // Electrons and Orbits
     const electronMaterial = new THREE.MeshStandardMaterial({
@@ -131,8 +162,10 @@ const AtomViewer: React.FC<{ element: ElementData }> = ({ element }) => {
       currentMount.removeChild(renderer.domElement);
       renderer.dispose();
       // Dispose geometries and materials
-      nucleusGeometry.dispose();
-      nucleusMaterial.dispose();
+      protonGeometry.dispose();
+      protonMaterial.dispose();
+      neutronGeometry.dispose();
+      neutronMaterial.dispose();
       electronMaterial.dispose();
     };
   }, [element]);
