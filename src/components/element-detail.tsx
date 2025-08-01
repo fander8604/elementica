@@ -41,8 +41,9 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
           </div>
           <div className="flex flex-col overflow-hidden">
             <Tabs defaultValue="overview" className="w-full flex-1 flex flex-col">
-              <TabsList className="grid w-full grid-cols-3">
+              <TabsList className="grid w-full grid-cols-4">
                 <TabsTrigger value="overview">Visão Geral</TabsTrigger>
+                <TabsTrigger value="history">História</TabsTrigger>
                 <TabsTrigger value="bonding">Ligações</TabsTrigger>
                 <TabsTrigger value="simple">Em outras palavras</TabsTrigger>
               </TabsList>
@@ -50,16 +51,22 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
                 <TabsContent value="overview" className="text-sm text-muted-foreground space-y-4">
                   <Card>
                     <CardContent className="p-4 space-y-4">
-                        <div className="relative w-full h-40 rounded-md overflow-hidden bg-gray-900 p-2">
-                           <Spectrogram element={element} />
-                        </div>
+                      <div className="relative w-full h-40 rounded-md overflow-hidden bg-gray-900 p-2">
+                         <Spectrogram element={element} />
+                      </div>
                       <p><strong className="text-foreground/90">Usado em:</strong> {element.usage}</p>
-                      <p><strong className="text-foreground/90">Descoberto por:</strong> {element.discoveredBy}</p>
                       {element.meltingPoint != null && <p><strong className="text-foreground/90">Ponto de Fusão:</strong> {element.meltingPoint}°C</p>}
                       {element.boilingPoint != null && <p><strong className="text-foreground/90">Ponto de Ebulição:</strong> {element.boilingPoint}°C</p>}
-                      <p className="text-xs leading-relaxed pt-2 border-t border-border/50">{element.history}</p>
                     </CardContent>
                   </Card>
+                </TabsContent>
+                 <TabsContent value="history" className="text-sm text-muted-foreground">
+                   <Card>
+                      <CardContent className="p-4 space-y-4">
+                         <p><strong className="text-foreground/90">Descoberto por:</strong> {element.discoveredBy}</p>
+                         <p className="text-xs leading-relaxed pt-2 border-t border-border/50">{element.history}</p>
+                      </CardContent>
+                   </Card>
                 </TabsContent>
                 <TabsContent value="bonding" className="text-sm text-muted-foreground">
                   <p className="whitespace-pre-wrap">{element.bondingExamples.text}</p>
