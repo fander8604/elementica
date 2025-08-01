@@ -47,7 +47,7 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
                 <TabsTrigger value="bonding">Ligações</TabsTrigger>
                 <TabsTrigger value="simple">Em outras palavras</TabsTrigger>
               </TabsList>
-              <ScrollArea className="flex-1 mt-2 pr-4">
+              <ScrollArea className="mt-2 pr-4">
                 <TabsContent value="overview" className="text-sm text-muted-foreground space-y-4">
                   <Card>
                     <CardContent className="p-4 space-y-4">
@@ -64,12 +64,12 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
                    <Card>
                       <CardContent className="p-4 space-y-4">
                          <p><strong className="text-foreground/90">Descoberto por:</strong> {element.discoveredBy}</p>
-                         <p className="leading-relaxed pt-2 border-t border-border/50">{element.history}</p>
+                         <p className="leading-relaxed pt-2 border-t border-border/50 text-sm">{element.history}</p>
                       </CardContent>
                    </Card>
                 </TabsContent>
                 <TabsContent value="bonding" className="text-sm text-muted-foreground">
-                  <p className="whitespace-pre-wrap">{element.bondingExamples.text}</p>
+                  <p className="leading-relaxed">{element.bondingExamples.text}</p>
                   {element.bondingExamples.diagram && (
                     <div className="flex items-center justify-center mt-4" dangerouslySetInnerHTML={{ __html: element.bondingExamples.diagram }} />
                   )}
