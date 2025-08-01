@@ -21,7 +21,7 @@ const GetChemicalDiagramOutputSchema = z.object({
   diagramDataUri: z
     .string()
     .describe(
-      "A 2D diagram of the chemical structure, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:image/png;base64,<encoded_data>'."
+      "A 2D diagram of the chemical structure, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:image/png;base64,<encoded_data>'"
     ),
 });
 export type GetChemicalDiagramOutput = z.infer<typeof GetChemicalDiagramOutputSchema>;
@@ -41,7 +41,7 @@ const getChemicalDiagramFlow = ai.defineFlow(
   async (input) => {
     const { media } = await ai.generate({
         model: 'googleai/gemini-2.0-flash-preview-image-generation',
-        prompt: `Generate a simple, clean, 2D chemical structure diagram of the molecule for the substance named '${input.substanceName}' which corresponds to the formula ${input.chemicalFormula}. The background should be white, and the diagram should be black.`,
+        prompt: `Generate a 2D chemical structure diagram for the molecule with the formula: ${input.chemicalFormula}. The diagram should be simple, with black lines on a white background.`,
         config: {
             responseModalities: ['TEXT', 'IMAGE'],
         },
