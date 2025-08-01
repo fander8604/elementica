@@ -56,7 +56,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
       aria-label={`Select ${element.name}`}
     >
       <div className="absolute top-1 left-1 text-[9px] font-bold">{element.atomicNumber}</div>
-      <div className="mt-1">
+      <div className="mt-2">
         <div className="text-base font-bold">{element.symbol}</div>
         <div className="text-[8px] truncate w-full px-1">{element.name}</div>
       </div>
