@@ -19,13 +19,28 @@ const categoryColors: Record<string, string> = {
   unknown: 'bg-gray-400/80 dark:bg-gray-800/80 border-gray-500/50',
 };
 
+function getGridPosition(element: ElementData) {
+  let { period, group } = element;
+  if (element.atomicNumber >= 57 && element.atomicNumber <= 71) {
+    // Lanthanides
+    period = 8;
+    group = element.atomicNumber - 57 + 3;
+  } else if (element.atomicNumber >= 89 && element.atomicNumber <= 103) {
+    // Actinides
+    period = 9;
+    group = element.atomicNumber - 89 + 3;
+  }
+  return { gridRow: period, gridColumn: group };
+}
+
 function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (element: ElementData) => void; }) {
   const colorClass = categoryColors[element.category] || categoryColors['unknown'];
+  const gridPosition = getGridPosition(element);
 
   return (
     <Button
       variant="ghost"
-      style={{ gridColumn: element.group, gridRow: element.period }}
+      style={gridPosition}
       className={`octagon h-24 w-24 md:h-28 md:w-28 p-1 flex flex-col items-center justify-center text-center relative
         transition-all duration-300 ease-in-out transform
         hover:scale-110 hover:z-10 focus:scale-110 focus:z-10 focus:outline-none
@@ -42,6 +57,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
       <div className="absolute top-2 text-xs font-bold">{element.atomicNumber}</div>
       <div className="text-2xl md:text-3xl font-bold">{element.symbol}</div>
       <div className="text-xs truncate w-full px-2">{element.name}</div>
+      <div className="absolute bottom-2 text-xs">{typeof element.atomicMass === 'string' ? element.atomicMass : element.atomicMass.toFixed(3)}</div>
     </Button>
   );
 }
@@ -55,7 +71,7 @@ export function PeriodicTable() {
         className="grid gap-1 justify-center"
         style={{
           gridTemplateColumns: 'repeat(18, minmax(0, auto))',
-          gridTemplateRows: 'repeat(7, minmax(0, auto))',
+          gridTemplateRows: 'repeat(10, minmax(0, auto))',
         }}
       >
         {elements
