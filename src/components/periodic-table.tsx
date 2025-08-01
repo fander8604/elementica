@@ -42,7 +42,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
     <Button
       variant="ghost"
       style={gridPosition}
-      className={`octagon group h-16 w-16 p-1 flex flex-col items-center justify-center text-center relative
+      className={`octagon group h-14 w-14 p-1 flex flex-col items-center justify-center text-center relative
         transition-all duration-300 ease-in-out transform
         hover:scale-110 hover:z-10 focus:scale-110 focus:z-10 focus:outline-none
         [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.2))]
@@ -56,9 +56,9 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
       aria-label={`Select ${element.name}`}
     >
       <div className="absolute top-1 text-xs font-bold">{element.atomicNumber}</div>
-      <div className="text-xl font-bold">{element.symbol}</div>
-      <div className="text-[10px] truncate w-full px-1">{element.name}</div>
-      <div className="absolute bottom-1 text-[10px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">
+      <div className="text-lg font-bold">{element.symbol}</div>
+      <div className="text-[9px] truncate w-full px-1">{element.name}</div>
+      <div className="absolute bottom-1 text-[9px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">
         {typeof element.atomicMass === 'string' ? element.atomicMass : element.atomicMass.toFixed(3)}
       </div>
     </Button>
@@ -73,8 +73,8 @@ export function PeriodicTable() {
       <div
         className="grid gap-1 justify-center"
         style={{
-          gridTemplateColumns: 'repeat(18, 4rem)',
-          gridTemplateRows: 'repeat(10, 4rem)',
+          gridTemplateColumns: 'repeat(18, 3.5rem)',
+          gridTemplateRows: 'repeat(10, 3.5rem)',
         }}
       >
         {elements
