@@ -64,7 +64,7 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
                    <Card>
                       <CardContent className="p-4 space-y-4">
                          <p><strong className="text-foreground/90">Descoberto por:</strong> {element.discoveredBy}</p>
-                         <p className="text-xs leading-relaxed pt-2 border-t border-border/50">{element.history}</p>
+                         <p className="leading-relaxed pt-2 border-t border-border/50">{element.history}</p>
                       </CardContent>
                    </Card>
                 </TabsContent>
