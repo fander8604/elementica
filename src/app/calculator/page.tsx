@@ -18,7 +18,7 @@ const AVOGADRO_CONSTANT = 6.02214076e23;
 const elementMasses: { [symbol: string]: number } = {};
 elements.forEach(el => {
   const mass = typeof el.atomicMass === 'string'
-    ? parseFloat(el.atomicMass)
+    ? parseFloat(el.atomicMass.replace(/[()]/g, ''))
     : el.atomicMass;
   elementMasses[el.symbol] = mass;
 });
@@ -126,7 +126,10 @@ export default function ChemistryCalculatorPage() {
     setIsGeneratingDiagram(true);
     setDiagramUrl('');
     try {
-      const result = await getChemicalDiagram({ chemicalFormula: formula, substanceName: lastCalculatedSubstance });
+      const result = await getChemicalDiagram({ 
+        chemicalFormula: formula, 
+        substanceName: lastCalculatedSubstance || formula 
+      });
       setDiagramUrl(result.diagramDataUri);
     } catch (error) {
       console.error('Failed to generate diagram:', error);

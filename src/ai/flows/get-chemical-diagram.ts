@@ -41,7 +41,7 @@ const getChemicalDiagramFlow = ai.defineFlow(
   async (input) => {
     const { media } = await ai.generate({
         model: 'googleai/gemini-2.0-flash-preview-image-generation',
-        prompt: `Generate a simple, clean, 2D chemical structure diagram for the substance ${input.substanceName} which has the formula ${input.chemicalFormula}. The background should be white, and the diagram should be black.`,
+        prompt: `Generate a simple, clean, 2D chemical structure diagram of the molecule for the substance named '${input.substanceName}' which corresponds to the formula ${input.chemicalFormula}. The background should be white, and the diagram should be black.`,
         config: {
             responseModalities: ['TEXT', 'IMAGE'],
         },
