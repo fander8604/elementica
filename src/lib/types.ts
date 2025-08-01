@@ -1,0 +1,24 @@
+export type ElementCategory =
+  | 'alkali-metal'
+  | 'alkaline-earth-metal'
+  | 'lanthanide'
+  | 'actinide'
+  | 'transition-metal'
+  | 'post-transition-metal'
+  | 'metalloid'
+  | 'diatomic-nonmetal'
+  | 'noble-gas'
+  | 'unknown';
+
+export type ElementData = {
+  atomicNumber: number;
+  symbol: string;
+  name: string;
+  atomicMass: number | string;
+  category: ElementCategory;
+  period: number;
+  group: number;
+  electronShells: number[];
+  history: string;
+  bondingExamples: string;
+};
