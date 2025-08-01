@@ -1,14 +1,16 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { elements } from '@/lib/elements';
 import Link from 'next/link';
-import { ArrowLeft, BrainCircuit, Loader2 } from 'lucide-react';
+import { ArrowLeft, BrainCircuit, Loader2, Share2 } from 'lucide-react';
 import { getChemicalFormula } from '@/ai/flows/get-chemical-formula';
+import { getChemicalDiagram } from '@/ai/flows/get-chemical-diagram';
 import { useToast } from '@/hooks/use-toast';
 
 const AVOGADRO_CONSTANT = 6.02214076e23;
@@ -72,7 +74,10 @@ export default function ChemistryCalculatorPage() {
   const [molecules, setMolecules] = useState('');
   
   const [substanceName, setSubstanceName] = useState('');
-  const [isGenerating, setIsGenerating] = useState(false);
+  const [isGeneratingFormula, setIsGeneratingFormula] = useState(false);
+  const [isGeneratingDiagram, setIsGeneratingDiagram] = useState(false);
+  const [diagramUrl, setDiagramUrl] = useState('');
+
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState('molar-mass');
 
@@ -81,6 +86,7 @@ export default function ChemistryCalculatorPage() {
     setFormula(newFormula);
     const newMolarMass = calculateMolarMass(newFormula);
     setMolarMass(newMolarMass);
+    setDiagramUrl(''); // Reset diagram when formula changes
   };
   
   const handleMassChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -103,7 +109,7 @@ export default function ChemistryCalculatorPage() {
 
   const handleGenerateFormula = async () => {
     if (!substanceName) return;
-    setIsGenerating(true);
+    setIsGeneratingFormula(true);
     try {
       const result = await getChemicalFormula({ substanceName });
       const newFormula = result.chemicalFormula;
@@ -117,7 +123,26 @@ export default function ChemistryCalculatorPage() {
         variant: 'destructive',
       });
     } finally {
-      setIsGenerating(false);
+      setIsGeneratingFormula(false);
+    }
+  };
+
+  const handleGenerateDiagram = async () => {
+    if (!formula || !calculateMolarMass(formula)) return;
+    setIsGeneratingDiagram(true);
+    setDiagramUrl('');
+    try {
+      const result = await getChemicalDiagram({ chemicalFormula: formula });
+      setDiagramUrl(result.diagramDataUri);
+    } catch (error) {
+      console.error('Failed to generate diagram:', error);
+      toast({
+        title: 'Erro',
+        description: 'Não foi possível gerar o diagrama para esta fórmula.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsGeneratingDiagram(false);
     }
   };
 
@@ -162,8 +187,8 @@ export default function ChemistryCalculatorPage() {
                     />
                      <p className="text-xs text-muted-foreground mt-2">Não sabe a fórmula? Deixe que a IA encontre para você!</p>
                   </div>
-                  <Button onClick={handleGenerateFormula} className="w-full" disabled={isGenerating || !substanceName}>
-                    {isGenerating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <BrainCircuit className="mr-2 h-4 w-4" />}
+                  <Button onClick={handleGenerateFormula} className="w-full" disabled={isGeneratingFormula || !substanceName}>
+                    {isGeneratingFormula ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <BrainCircuit className="mr-2 h-4 w-4" />}
                     Gerar Fórmula
                   </Button>
                    {formula && calculateMolarMass(formula) && (
@@ -193,14 +218,35 @@ export default function ChemistryCalculatorPage() {
                     />
                   </div>
                   {molarMass !== null && molarMass > 0 ? (
-                    <Card className="bg-secondary/50 dark:bg-secondary/30">
-                      <CardContent className="p-4">
-                        <p className="text-sm text-muted-foreground">Massa Molar</p>
-                        <p className="text-3xl font-bold text-foreground">
-                          {molarMass.toFixed(4)} g/mol
-                        </p>
-                      </CardContent>
-                    </Card>
+                    <div className="space-y-4">
+                      <Card className="bg-secondary/50 dark:bg-secondary/30">
+                        <CardContent className="p-4">
+                          <p className="text-sm text-muted-foreground">Massa Molar</p>
+                          <p className="text-3xl font-bold text-foreground">
+                            {molarMass.toFixed(4)} g/mol
+                          </p>
+                        </CardContent>
+                      </Card>
+                      <Button onClick={handleGenerateDiagram} className="w-full" disabled={isGeneratingDiagram}>
+                        {isGeneratingDiagram ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Share2 className="mr-2 h-4 w-4" />}
+                        Gerar Diagrama da Molécula
+                      </Button>
+                      {isGeneratingDiagram && (
+                        <div className="flex justify-center items-center p-4">
+                           <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                        </div>
+                      )}
+                      {diagramUrl && (
+                        <Card>
+                          <CardContent className="p-4">
+                             <p className="text-sm text-muted-foreground mb-2">Diagrama da Estrutura 2D</p>
+                             <div className="relative aspect-video w-full bg-white rounded-md">
+                                <Image src={diagramUrl} alt={`Diagrama de ${formula}`} layout="fill" objectFit="contain" />
+                             </div>
+                          </CardContent>
+                        </Card>
+                      )}
+                    </div>
                   ) : (
                     <div className="text-red-500 text-sm pt-2">Fórmula inválida. Use a capitalização correta (ex: NaCl, não nacl). Fórmulas com parênteses não são suportadas.</div>
                   )}
