@@ -47,7 +47,7 @@ export default function SimplifiedExplanation({ element }: SimplifiedExplanation
         ) : (
           <Sparkles className="mr-2 h-4 w-4" />
         )}
-        Me explique como se eu tivesse 12 anos
+        Me explique de outra forma
       </Button>
       {isLoading && (
         <div className="flex items-center justify-center p-4">

@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview A flow to provide simplified explanations of elements for 12-year-olds.
+ * @fileOverview A flow to provide simplified explanations of elements.
  *
  * - explainElementLikeImTwelve - A function that explains an element in simple terms.
  * - ExplainElementLikeImTwelveInput - The input type for the explainElementLikeImTwelve function.
@@ -21,7 +21,7 @@ export type ExplainElementLikeImTwelveInput = z.infer<typeof ExplainElementLikeI
 const ExplainElementLikeImTwelveOutputSchema = z.object({
   simplifiedExplanation: z
     .string()
-    .describe('Uma explicação simplificada do elemento, adaptada para uma criança de 12 anos.'),
+    .describe('Uma explicação simplificada do elemento.'),
 });
 export type ExplainElementLikeImTwelveOutput = z.infer<typeof ExplainElementLikeImTwelveOutputSchema>;
 
@@ -35,16 +35,16 @@ const prompt = ai.definePrompt({
   name: 'explainElementLikeImTwelvePrompt',
   input: {schema: ExplainElementLikeImTwelveInputSchema},
   output: {schema: ExplainElementLikeImTwelveOutputSchema},
-  prompt: `Você é um professor de ciências especialista em explicar conceitos complexos de química para alunos de 12 anos.
+  prompt: `Você é um professor de ciências especialista em explicar conceitos complexos de química de forma simples.
 
-  Seu objetivo é fornecer uma explicação simplificada de um elemento, tornando fácil para um jovem estudante entender suas propriedades e usos.
+  Seu objetivo é fornecer uma explicação simplificada de um elemento, tornando fácil para um leigo entender suas propriedades e usos.
   Use as informações fornecidas sobre a história do elemento e os exemplos de ligações para criar sua explicação.
 
   Nome do Elemento: {{{elementName}}}
   História do Elemento: {{{elementHistory}}}
   Exemplos de Ligações: {{{bondingExamples}}}
 
-  Por favor, forneça uma explicação simplificada adaptada para uma criança de 12 anos.
+  Por favor, forneça uma explicação simplificada.
 `,
 });
 
