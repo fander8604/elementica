@@ -49,17 +49,17 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
               <ScrollArea className="flex-1 mt-2 pr-4">
                 <TabsContent value="overview" className="text-sm text-muted-foreground space-y-4">
                   <Card>
-                    <CardContent className="p-4 space-y-2">
-                        <div className="relative w-full h-40 rounded-md overflow-hidden mb-4 bg-gray-900 p-2">
+                    <CardContent className="p-4 space-y-4">
+                        <div className="relative w-full h-40 rounded-md overflow-hidden bg-gray-900 p-2">
                            <Spectrogram element={element} />
                         </div>
                       <p><strong className="text-foreground/90">Usado em:</strong> {element.usage}</p>
                       <p><strong className="text-foreground/90">Descoberto por:</strong> {element.discoveredBy}</p>
                       {element.meltingPoint != null && <p><strong className="text-foreground/90">Ponto de Fusão:</strong> {element.meltingPoint}°C</p>}
                       {element.boilingPoint != null && <p><strong className="text-foreground/90">Ponto de Ebulição:</strong> {element.boilingPoint}°C</p>}
+                      <p className="whitespace-pre-wrap text-xs leading-relaxed pt-2 border-t border-border/50">{element.history}</p>
                     </CardContent>
                   </Card>
-                  <p className="whitespace-pre-wrap text-xs leading-relaxed">{element.history}</p>
                 </TabsContent>
                 <TabsContent value="bonding" className="text-sm text-muted-foreground">
                   <p className="whitespace-pre-wrap">{element.bondingExamples.text}</p>
