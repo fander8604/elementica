@@ -230,10 +230,10 @@ export default function ChemistryCalculatorPage() {
                       )}
                       {diagramUrl && (
                         <Card>
-                          <CardContent className="p-4">
-                             <p className="text-sm text-muted-foreground mb-2">Diagrama da Estrutura 2D</p>
-                             <div className="relative aspect-video w-full bg-white rounded-md">
-                                <Image src={diagramUrl} alt={`Diagrama de ${formula}`} layout="fill" objectFit="contain" />
+                          <CardContent className="p-4 flex flex-col items-center">
+                             <p className="text-sm text-muted-foreground mb-2 self-start">Diagrama da Estrutura 2D</p>
+                             <div className="bg-white rounded-md p-2">
+                                <Image src={diagramUrl} alt={`Diagrama de ${formula}`} width={400} height={200} className="object-contain" />
                              </div>
                           </CardContent>
                         </Card>
