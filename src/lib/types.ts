@@ -10,6 +10,11 @@ export type ElementCategory =
   | 'noble-gas'
   | 'unknown';
 
+export type BondingExample = {
+  text: string;
+  diagram: string; // SVG string
+};
+
 export type ElementData = {
   atomicNumber: number;
   symbol: string;
@@ -20,5 +25,5 @@ export type ElementData = {
   group: number;
   electronShells: number[];
   history: string;
-  bondingExamples: string;
+  bondingExamples: BondingExample;
 };

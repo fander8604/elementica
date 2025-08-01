@@ -24,7 +24,7 @@ export default function SimplifiedExplanation({ element }: SimplifiedExplanation
       const result = await explainElementLikeImTwelve({
         elementName: element.name,
         elementHistory: element.history,
-        bondingExamples: element.bondingExamples,
+        bondingExamples: element.bondingExamples.text,
       });
       setExplanation(result.simplifiedExplanation);
     } catch (error) {

@@ -49,7 +49,10 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
                   <p className="whitespace-pre-wrap">{element.history}</p>
                 </TabsContent>
                 <TabsContent value="bonding" className="text-sm text-muted-foreground">
-                  <p className="whitespace-pre-wrap">{element.bondingExamples}</p>
+                  <p className="whitespace-pre-wrap">{element.bondingExamples.text}</p>
+                  {element.bondingExamples.diagram && (
+                    <div dangerouslySetInnerHTML={{ __html: element.bondingExamples.diagram }} />
+                  )}
                 </TabsContent>
                 <TabsContent value="simple">
                   <SimplifiedExplanation element={element} />
