@@ -26,4 +26,9 @@ export type ElementData = {
   electronShells: number[];
   history: string;
   bondingExamples: BondingExample;
+  discoveredBy: string;
+  meltingPoint?: number;
+  boilingPoint?: number;
+  usage: string;
+  usageImage?: string;
 };

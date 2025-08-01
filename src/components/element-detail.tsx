@@ -1,5 +1,6 @@
 "use client";
 
+import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -12,6 +13,7 @@ import { type ElementData } from '@/lib/types';
 import AtomViewer from '@/components/atom-viewer';
 import SimplifiedExplanation from "@/components/simplified-explanation";
 import { ScrollArea } from "./ui/scroll-area";
+import { Card, CardContent } from './ui/card';
 
 interface ElementDetailProps {
   element: ElementData | null;
@@ -38,20 +40,40 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
             <AtomViewer element={element} />
           </div>
           <div className="flex flex-col overflow-hidden">
-            <Tabs defaultValue="history" className="w-full flex-1 flex flex-col">
+            <Tabs defaultValue="overview" className="w-full flex-1 flex flex-col">
               <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="history">História</TabsTrigger>
+                <TabsTrigger value="overview">Visão Geral</TabsTrigger>
                 <TabsTrigger value="bonding">Ligações</TabsTrigger>
                 <TabsTrigger value="simple">Em outras palavras</TabsTrigger>
               </TabsList>
               <ScrollArea className="flex-1 mt-2 pr-4">
-                <TabsContent value="history" className="text-sm text-muted-foreground">
-                  <p className="whitespace-pre-wrap">{element.history}</p>
+                <TabsContent value="overview" className="text-sm text-muted-foreground space-y-4">
+                  <Card>
+                    <CardContent className="p-4 space-y-2">
+                      {element.usageImage && (
+                        <div className="relative w-full h-40 rounded-md overflow-hidden mb-4">
+                          <Image
+                            src={element.usageImage}
+                            alt={`Uso de ${element.name}`}
+                            layout="fill"
+                            objectFit="cover"
+                            className="bg-secondary"
+                            data-ai-hint="chemistry lab"
+                          />
+                        </div>
+                      )}
+                      <p><strong className="text-foreground/90">Usado em:</strong> {element.usage}</p>
+                      <p><strong className="text-foreground/90">Descoberto por:</strong> {element.discoveredBy}</p>
+                      {element.meltingPoint != null && <p><strong className="text-foreground/90">Ponto de Fusão:</strong> {element.meltingPoint}°C</p>}
+                      {element.boilingPoint != null && <p><strong className="text-foreground/90">Ponto de Ebulição:</strong> {element.boilingPoint}°C</p>}
+                    </CardContent>
+                  </Card>
+                  <p className="whitespace-pre-wrap text-xs leading-relaxed">{element.history}</p>
                 </TabsContent>
                 <TabsContent value="bonding" className="text-sm text-muted-foreground">
                   <p className="whitespace-pre-wrap">{element.bondingExamples.text}</p>
                   {element.bondingExamples.diagram && (
-                    <div dangerouslySetInnerHTML={{ __html: element.bondingExamples.diagram }} />
+                    <div className="flex items-center justify-center mt-4" dangerouslySetInnerHTML={{ __html: element.bondingExamples.diagram }} />
                   )}
                 </TabsContent>
                 <TabsContent value="simple">
