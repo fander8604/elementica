@@ -69,10 +69,14 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
                    </Card>
                 </TabsContent>
                 <TabsContent value="bonding" className="text-sm text-muted-foreground">
-                  <p className="leading-relaxed">{element.bondingExamples.text}</p>
-                  {element.bondingExamples.diagram && (
-                    <div className="flex items-center justify-center mt-4" dangerouslySetInnerHTML={{ __html: element.bondingExamples.diagram }} />
-                  )}
+                   <Card>
+                      <CardContent className="p-4 space-y-4">
+                        <p className="leading-relaxed">{element.bondingExamples.text}</p>
+                        {element.bondingExamples.diagram && (
+                          <div className="flex items-center justify-center mt-4" dangerouslySetInnerHTML={{ __html: element.bondingExamples.diagram }} />
+                        )}
+                      </CardContent>
+                   </Card>
                 </TabsContent>
                 <TabsContent value="simple">
                   <SimplifiedExplanation element={element} />
