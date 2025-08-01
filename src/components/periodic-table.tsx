@@ -42,9 +42,9 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
     <Button
       variant="ghost"
       style={gridPosition}
-      className={`octagon group h-12 w-12 p-1 flex flex-col items-center relative
+      className={`octagon group h-12 w-12 p-1 flex flex-col items-center justify-center relative
         transition-all duration-300 ease-in-out transform
-        hover:scale-[1.75] hover:z-10 focus:scale-[1.75] focus:z-10 focus:outline-none
+        hover:scale-[2.5] hover:z-10 focus:scale-[2.5] focus:z-10 focus:outline-none
         [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.2))]
         dark:[filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.5))]
         hover:[filter:drop-shadow(0_0_10px_hsl(var(--accent)))_drop-shadow(0_2px_4px_rgba(0,0,0,0.2))]
@@ -59,10 +59,8 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
         <div className="text-[8px] font-bold group-hover:opacity-0 group-focus:opacity-0 transition-opacity">
             {element.atomicNumber}
         </div>
-        <div className="flex-1 flex flex-col items-center justify-center">
-          <div className="text-lg font-bold leading-none group-hover:opacity-0 group-focus:opacity-0 transition-opacity">
+        <div className="text-lg font-bold leading-none group-hover:opacity-0 group-focus:opacity-0 transition-opacity">
             {element.symbol}
-          </div>
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center p-1 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">
           <div className="text-[8px] font-bold">{element.atomicNumber}</div>
