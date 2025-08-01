@@ -57,7 +57,7 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
                       <p><strong className="text-foreground/90">Descoberto por:</strong> {element.discoveredBy}</p>
                       {element.meltingPoint != null && <p><strong className="text-foreground/90">Ponto de Fusão:</strong> {element.meltingPoint}°C</p>}
                       {element.boilingPoint != null && <p><strong className="text-foreground/90">Ponto de Ebulição:</strong> {element.boilingPoint}°C</p>}
-                      <p className="whitespace-pre-wrap text-xs leading-relaxed pt-2 border-t border-border/50">{element.history}</p>
+                      <p className="text-xs leading-relaxed pt-2 border-t border-border/50">{element.history}</p>
                     </CardContent>
                   </Card>
                 </TabsContent>
