@@ -42,7 +42,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
     <Button
       variant="ghost"
       style={gridPosition}
-      className={`octagon group h-20 w-20 p-1 flex flex-col items-center justify-center text-center relative
+      className={`octagon group h-16 w-16 p-1 flex flex-col items-center justify-center text-center relative
         transition-all duration-300 ease-in-out transform
         hover:scale-110 hover:z-10 focus:scale-110 focus:z-10 focus:outline-none
         [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.2))]
@@ -73,8 +73,8 @@ export function PeriodicTable() {
       <div
         className="grid gap-1 justify-center"
         style={{
-          gridTemplateColumns: 'repeat(18, 4.5rem)',
-          gridTemplateRows: 'repeat(10, 4.5rem)',
+          gridTemplateColumns: 'repeat(18, 4rem)',
+          gridTemplateRows: 'repeat(10, 4rem)',
         }}
       >
         {elements
