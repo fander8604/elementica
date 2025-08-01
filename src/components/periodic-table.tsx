@@ -42,7 +42,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
     <Button
       variant="ghost"
       style={gridPosition}
-      className={`octagon group h-14 w-14 p-1 flex flex-col items-center justify-center relative
+      className={`octagon group h-12 w-12 p-1 flex flex-col items-center justify-center relative
         transition-all duration-300 ease-in-out transform
         hover:scale-125 hover:z-10 focus:scale-125 focus:z-10 focus:outline-none
         [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.2))]
@@ -55,15 +55,15 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
       onClick={() => onSelect(element)}
       aria-label={`Select ${element.name}`}
     >
-      <div className="flex flex-col h-full items-center w-full justify-center">
-        <div className="text-[9px] font-bold">{element.atomicNumber}</div>
+      <div className="flex flex-col h-full w-full items-center justify-center">
+        <div className="text-[8px] font-bold">{element.atomicNumber}</div>
         <div className="flex-1 flex flex-col items-center justify-center">
-          <div className="text-xl font-bold leading-none">{element.symbol}</div>
-          <div className="text-[8px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity self-center truncate w-full px-1">
-            {element.name}
-          </div>
+          <div className="text-lg font-bold leading-none">{element.symbol}</div>
         </div>
-        <div className="text-[8px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity self-center h-3">
+        <div className="text-[7px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity self-center truncate w-full text-center">
+          {element.name}
+        </div>
+        <div className="text-[7px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity self-center h-3">
             {typeof element.atomicMass === 'string' ? element.atomicMass : element.atomicMass.toFixed(3)}
         </div>
       </div>
@@ -79,8 +79,8 @@ export function PeriodicTable() {
       <div
         className="grid gap-1 justify-center"
         style={{
-          gridTemplateColumns: 'repeat(18, 3.5rem)',
-          gridTemplateRows: 'repeat(10, 3.5rem)',
+          gridTemplateColumns: 'repeat(18, 3rem)',
+          gridTemplateRows: 'repeat(10, 3rem)',
         }}
       >
         {elements
