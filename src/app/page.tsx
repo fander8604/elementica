@@ -17,7 +17,7 @@ export default function Home() {
             </p>
         </div>
         <div className="flex-1 flex justify-end">
-          <Button asChild variant="ghost">
+          <Button asChild variant="outline">
             <Link href="/calculator">
               <Calculator className="mr-2 h-5 w-5" />
               Calculadora
