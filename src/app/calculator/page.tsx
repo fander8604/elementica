@@ -27,28 +27,20 @@ const parseFormulaSimple = (formula: string): { [key: string]: number } | null =
   const atoms: { [key: string]: number } = {};
   const regex = /([A-Z][a-z]*)(\d*)/g;
   let match;
+  let lastIndex = 0;
 
   while ((match = regex.exec(formula)) !== null) {
+    if (match.index !== lastIndex) return null; // Catches invalid characters between valid parts
     const [, element, countStr] = match;
     const count = countStr ? parseInt(countStr) : 1;
     if (!elementMasses[element]) {
       return null; // Invalid element symbol
     }
     atoms[element] = (atoms[element] || 0) + count;
+    lastIndex = regex.lastIndex;
   }
   
-  // Basic validation: check if the parsed formula string length matches the original
-  const reconstructedFormula = Object.entries(atoms).map(([el, count]) => el + (count > 1 ? count : '')).join('');
-  if (reconstructedFormula.length !== formula.replace(/\s/g, '').length && formula) {
-     // This check is imperfect but catches simple errors like "H2Oa"
-     // A more robust check might be needed for complex cases, but this is a good start
-     const allElementsInFormula = new Set(formula.match(/[A-Z][a-z]*/g) || []);
-     const knownElements = new Set(Object.keys(elementMasses));
-     for (const el of allElementsInFormula) {
-        if (!knownElements.has(el)) return null;
-     }
-  }
-
+  if (lastIndex !== formula.length) return null; // Catches trailing invalid characters
 
   return Object.keys(atoms).length > 0 ? atoms : null;
 };
