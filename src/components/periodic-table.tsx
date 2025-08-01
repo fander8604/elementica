@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -21,15 +22,15 @@ const categoryColors: Record<string, string> = {
 
 function getGridPosition(element: ElementData) {
   let { period, group } = element;
-  if (element.atomicNumber >= 57 && element.atomicNumber <= 71) {
-    // Lanthanides
+  
+  if (element.atomicNumber >= 57 && element.atomicNumber <= 71) { // Lanthanides
     period = 8;
     group = element.atomicNumber - 57 + 3;
-  } else if (element.atomicNumber >= 89 && element.atomicNumber <= 103) {
-    // Actinides
+  } else if (element.atomicNumber >= 89 && element.atomicNumber <= 103) { // Actinides
     period = 9;
     group = element.atomicNumber - 89 + 3;
   }
+
   return { gridRow: period, gridColumn: group };
 }
 
@@ -41,7 +42,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
     <Button
       variant="ghost"
       style={gridPosition}
-      className={`octagon h-20 w-20 p-1 flex flex-col items-center justify-center text-center relative
+      className={`octagon group h-20 w-20 p-1 flex flex-col items-center justify-center text-center relative
         transition-all duration-300 ease-in-out transform
         hover:scale-110 hover:z-10 focus:scale-110 focus:z-10 focus:outline-none
         [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.2))]
@@ -57,7 +58,9 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
       <div className="absolute top-1 text-xs font-bold">{element.atomicNumber}</div>
       <div className="text-xl font-bold">{element.symbol}</div>
       <div className="text-[10px] truncate w-full px-1">{element.name}</div>
-      <div className="absolute bottom-1 text-[10px]">{typeof element.atomicMass === 'string' ? element.atomicMass : element.atomicMass.toFixed(3)}</div>
+      <div className="absolute bottom-1 text-[10px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">
+        {typeof element.atomicMass === 'string' ? element.atomicMass : element.atomicMass.toFixed(3)}
+      </div>
     </Button>
   );
 }
@@ -66,12 +69,12 @@ export function PeriodicTable() {
   const [selectedElement, setSelectedElement] = useState<ElementData | null>(null);
 
   return (
-    <div className="w-full max-w-full mx-auto flex justify-center px-2">
+    <div className="w-full max-w-7xl mx-auto flex justify-center p-2">
       <div
         className="grid gap-1 justify-center"
         style={{
-          gridTemplateColumns: 'repeat(18, 5rem)',
-          gridTemplateRows: 'repeat(10, 5rem)',
+          gridTemplateColumns: 'repeat(18, 4.5rem)',
+          gridTemplateRows: 'repeat(10, 4.5rem)',
         }}
       >
         {elements
