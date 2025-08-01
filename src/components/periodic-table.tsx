@@ -44,7 +44,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
     <Button
       variant="ghost"
       style={gridPosition}
-      className={`group h-12 w-12 p-0 flex flex-col items-center justify-center relative
+      className={`group p-0 flex flex-col items-center justify-center relative
         transition-all duration-300 ease-in-out transform
         hover:scale-[2.5] hover:z-10 focus:scale-[2.5] focus:z-10 focus:outline-none
       `}
