@@ -55,8 +55,8 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
                           <Image
                             src={element.usageImage}
                             alt={`Uso de ${element.name}`}
-                            layout="fill"
-                            objectFit="cover"
+                            fill
+                            style={{ objectFit: 'cover' }}
                             className="bg-secondary"
                             data-ai-hint="chemistry lab"
                           />
