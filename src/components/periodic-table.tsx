@@ -41,7 +41,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
     <Button
       variant="ghost"
       style={gridPosition}
-      className={`octagon h-20 w-20 md:h-24 md:w-24 p-1 flex flex-col items-center justify-center text-center relative
+      className={`octagon h-20 w-20 p-1 flex flex-col items-center justify-center text-center relative
         transition-all duration-300 ease-in-out transform
         hover:scale-110 hover:z-10 focus:scale-110 focus:z-10 focus:outline-none
         [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.2))]
@@ -55,8 +55,8 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
       aria-label={`Select ${element.name}`}
     >
       <div className="absolute top-1 text-xs font-bold">{element.atomicNumber}</div>
-      <div className="text-xl md:text-2xl font-bold">{element.symbol}</div>
-      <div className="text-[10px] md:text-xs truncate w-full px-1">{element.name}</div>
+      <div className="text-xl font-bold">{element.symbol}</div>
+      <div className="text-[10px] truncate w-full px-1">{element.name}</div>
       <div className="absolute bottom-1 text-[10px]">{typeof element.atomicMass === 'string' ? element.atomicMass : element.atomicMass.toFixed(3)}</div>
     </Button>
   );
@@ -70,8 +70,8 @@ export function PeriodicTable() {
       <div
         className="grid gap-1 justify-center"
         style={{
-          gridTemplateColumns: 'repeat(18, minmax(0, auto))',
-          gridTemplateRows: 'repeat(10, minmax(0, auto))',
+          gridTemplateColumns: 'repeat(18, 5rem)',
+          gridTemplateRows: 'repeat(10, 5rem)',
         }}
       >
         {elements
