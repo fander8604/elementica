@@ -1,6 +1,5 @@
 "use client";
 
-import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -14,6 +13,7 @@ import AtomViewer from '@/components/atom-viewer';
 import SimplifiedExplanation from "@/components/simplified-explanation";
 import { ScrollArea } from "./ui/scroll-area";
 import { Card, CardContent } from './ui/card';
+import { Spectrogram } from "./spectrogram";
 
 interface ElementDetailProps {
   element: ElementData | null;
@@ -50,18 +50,9 @@ export function ElementDetail({ element, isOpen, onClose }: ElementDetailProps) 
                 <TabsContent value="overview" className="text-sm text-muted-foreground space-y-4">
                   <Card>
                     <CardContent className="p-4 space-y-2">
-                      {element.usageImage && (
-                        <div className="relative w-full h-40 rounded-md overflow-hidden mb-4">
-                          <Image
-                            src={element.usageImage}
-                            alt={`Uso de ${element.name}`}
-                            fill
-                            style={{ objectFit: 'cover' }}
-                            className="bg-secondary"
-                            data-ai-hint="chemistry lab"
-                          />
+                        <div className="relative w-full h-40 rounded-md overflow-hidden mb-4 bg-gray-900 p-2">
+                           <Spectrogram element={element} />
                         </div>
-                      )}
                       <p><strong className="text-foreground/90">Usado em:</strong> {element.usage}</p>
                       <p><strong className="text-foreground/90">Descoberto por:</strong> {element.discoveredBy}</p>
                       {element.meltingPoint != null && <p><strong className="text-foreground/90">Ponto de Fusão:</strong> {element.meltingPoint}°C</p>}

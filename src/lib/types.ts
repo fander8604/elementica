@@ -30,5 +30,4 @@ export type ElementData = {
   meltingPoint?: number;
   boilingPoint?: number;
   usage: string;
-  usageImage?: string;
 };
