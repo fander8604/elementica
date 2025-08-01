@@ -57,7 +57,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
     >
       <div className="flex flex-col h-full justify-between">
         <div className="text-[9px] font-bold self-start">{element.atomicNumber}</div>
-        <div className="flex-grow flex flex-col justify-center">
+        <div className="flex flex-col justify-center">
             <div className="text-base font-bold">{element.symbol}</div>
             <div className="text-[8px] truncate w-full px-1">{element.name}</div>
         </div>
