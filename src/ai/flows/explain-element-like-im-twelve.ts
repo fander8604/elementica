@@ -3,38 +3,38 @@
 /**
  * @fileOverview A flow to provide simplified explanations of elements.
  *
- * - explainElementLikeImTwelve - A function that explains an element in simple terms.
- * - ExplainElementLikeImTwelveInput - The input type for the explainElementLikeImTwelve function.
- * - ExplainElementLikeImTwelveOutput - The return type for the explainElementLikeImTwelve function.
+ * - getSimplifiedExplanation - A function that explains an element in simple terms.
+ * - SimplifiedExplanationInput - The input type for the getSimplifiedExplanation function.
+ * - SimplifiedExplanationOutput - The return type for the getSimplifiedExplanation function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const ExplainElementLikeImTwelveInputSchema = z.object({
+const SimplifiedExplanationInputSchema = z.object({
   elementName: z.string().describe('O nome do elemento a ser explicado.'),
   elementHistory: z.string().describe('A história detalhada do elemento.'),
   bondingExamples: z.string().describe('Exemplos de ligações atômicas para o elemento.'),
 });
-export type ExplainElementLikeImTwelveInput = z.infer<typeof ExplainElementLikeImTwelveInputSchema>;
+export type SimplifiedExplanationInput = z.infer<typeof SimplifiedExplanationInputSchema>;
 
-const ExplainElementLikeImTwelveOutputSchema = z.object({
+const SimplifiedExplanationOutputSchema = z.object({
   simplifiedExplanation: z
     .string()
     .describe('Uma explicação simplificada do elemento.'),
 });
-export type ExplainElementLikeImTwelveOutput = z.infer<typeof ExplainElementLikeImTwelveOutputSchema>;
+export type SimplifiedExplanationOutput = z.infer<typeof SimplifiedExplanationOutputSchema>;
 
-export async function explainElementLikeImTwelve(
-  input: ExplainElementLikeImTwelveInput
-): Promise<ExplainElementLikeImTwelveOutput> {
-  return explainElementLikeImTwelveFlow(input);
+export async function getSimplifiedExplanation(
+  input: SimplifiedExplanationInput
+): Promise<SimplifiedExplanationOutput> {
+  return getSimplifiedExplanationFlow(input);
 }
 
 const prompt = ai.definePrompt({
-  name: 'explainElementLikeImTwelvePrompt',
-  input: {schema: ExplainElementLikeImTwelveInputSchema},
-  output: {schema: ExplainElementLikeImTwelveOutputSchema},
+  name: 'simplifiedExplanationPrompt',
+  input: {schema: SimplifiedExplanationInputSchema},
+  output: {schema: SimplifiedExplanationOutputSchema},
   prompt: `Você é um professor de ciências especialista em explicar conceitos complexos de química de forma simples.
 
   Seu objetivo é fornecer uma explicação simplificada de um elemento, tornando fácil para um leigo entender suas propriedades e usos.
@@ -48,11 +48,11 @@ const prompt = ai.definePrompt({
 `,
 });
 
-const explainElementLikeImTwelveFlow = ai.defineFlow(
+const getSimplifiedExplanationFlow = ai.defineFlow(
   {
-    name: 'explainElementLikeImTwelveFlow',
-    inputSchema: ExplainElementLikeImTwelveInputSchema,
-    outputSchema: ExplainElementLikeImTwelveOutputSchema,
+    name: 'getSimplifiedExplanationFlow',
+    inputSchema: SimplifiedExplanationInputSchema,
+    outputSchema: SimplifiedExplanationOutputSchema,
   },
   async input => {
     const {output} = await prompt(input);

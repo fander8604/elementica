@@ -6,7 +6,7 @@ import { type ElementData } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { explainElementLikeImTwelve } from '@/ai/flows/explain-element-like-im-twelve';
+import { getSimplifiedExplanation } from '@/ai/flows/get-simplified-explanation';
 
 interface SimplifiedExplanationProps {
   element: ElementData;
@@ -21,7 +21,7 @@ export default function SimplifiedExplanation({ element }: SimplifiedExplanation
     setIsLoading(true);
     setExplanation('');
     try {
-      const result = await explainElementLikeImTwelve({
+      const result = await getSimplifiedExplanation({
         elementName: element.name,
         elementHistory: element.history,
         bondingExamples: element.bondingExamples.text,

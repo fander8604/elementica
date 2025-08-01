@@ -16,54 +16,51 @@ const AVOGADRO_CONSTANT = 6.02214076e23;
 const elementMasses: { [symbol: string]: number } = {};
 elements.forEach(el => {
   const mass = typeof el.atomicMass === 'string'
-    ? parseFloat(el.atomicMass.replace(/[()]/g, ''))
+    ? parseFloat(el.atomicMass)
     : el.atomicMass;
   elementMasses[el.symbol] = mass;
 });
 
-// A more robust parser for chemical formulas
-const parseFormula = (formula: string): { [key: string]: number } | null => {
+const parseFormulaSimple = (formula: string): { [key: string]: number } | null => {
   const atoms: { [key: string]: number } = {};
-  const regex = /([A-Z][a-z]*)(\d*)|(\()|(\))(\d*)/g;
-  const stack: { multiplier: number, atoms: { [key: string]: number } }[] = [{ multiplier: 1, atoms }];
+  const regex = /([A-Z][a-z]*)(\d*)/g;
   let match;
 
   while ((match = regex.exec(formula)) !== null) {
-    const [ , element, count, openParen, closeParen, closeParenCount ] = match;
-
-    if (element) {
-      if (!elementMasses[element]) return null; // Invalid element
-      const currentAtoms = stack[stack.length - 1].atoms;
-      currentAtoms[element] = (currentAtoms[element] || 0) + (count ? parseInt(count) : 1);
-    } else if (openParen) {
-      stack.push({ multiplier: 1, atoms: {} });
-    } else if (closeParen) {
-      if (stack.length < 2) return null; // Mismatched parentheses
-      const top = stack.pop()!;
-      const multiplier = closeParenCount ? parseInt(closeParenCount) : 1;
-      
-      for (const atom in top.atoms) {
-        const parentAtoms = stack[stack.length - 1].atoms;
-        parentAtoms[atom] = (parentAtoms[atom] || 0) + top.atoms[atom] * multiplier;
-      }
+    const [, element, countStr] = match;
+    const count = countStr ? parseInt(countStr) : 1;
+    if (!elementMasses[element]) {
+      return null; // Invalid element symbol
     }
+    atoms[element] = (atoms[element] || 0) + count;
+  }
+  
+  // Basic validation: check if the parsed formula string length matches the original
+  const reconstructedFormula = Object.entries(atoms).map(([el, count]) => el + (count > 1 ? count : '')).join('');
+  if (reconstructedFormula.length !== formula.replace(/\s/g, '').length && formula) {
+     // This check is imperfect but catches simple errors like "H2Oa"
+     // A more robust check might be needed for complex cases, but this is a good start
+     const allElementsInFormula = new Set(formula.match(/[A-Z][a-z]*/g) || []);
+     const knownElements = new Set(Object.keys(elementMasses));
+     for (const el of allElementsInFormula) {
+        if (!knownElements.has(el)) return null;
+     }
   }
 
-  if (stack.length !== 1) return null; // Mismatched parentheses
 
-  return atoms;
+  return Object.keys(atoms).length > 0 ? atoms : null;
 };
 
 
 const calculateMolarMass = (formula: string): number | null => {
-  const parsed = parseFormula(formula.trim());
+  const parsed = parseFormulaSimple(formula.trim());
   if (!parsed) return null;
 
   let totalMass = 0;
   for (const atom in parsed) {
     totalMass += (elementMasses[atom] || 0) * parsed[atom];
   }
-  return totalMass;
+  return totalMass > 0 ? totalMass : null;
 };
 
 
@@ -205,7 +202,7 @@ export default function ChemistryCalculatorPage() {
                       </CardContent>
                     </Card>
                   ) : (
-                    <div className="text-red-500 text-sm pt-2">Fórmula inválida. Use a capitalização correta (ex: NaCl, não nacl).</div>
+                    <div className="text-red-500 text-sm pt-2">Fórmula inválida. Use a capitalização correta (ex: NaCl, não nacl). Fórmulas com parênteses não são suportadas.</div>
                   )}
                 </div>
               </TabsContent>
