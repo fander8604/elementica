@@ -55,15 +55,15 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
       onClick={() => onSelect(element)}
       aria-label={`Select ${element.name}`}
     >
-      <div className="flex flex-col h-full justify-between items-center w-full">
-        <div className="text-[9px] font-bold self-start">{element.atomicNumber}</div>
+      <div className="flex flex-col h-full justify-center items-center w-full">
+        <div className="text-[9px] font-bold absolute top-1">{element.atomicNumber}</div>
         <div className="flex-1 flex flex-col justify-center items-center">
           <div className="text-sm font-bold leading-none">{element.symbol}</div>
           <div className="text-[8px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity self-center truncate w-full px-1">
             {element.name}
           </div>
         </div>
-        <div className="text-[8px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity self-center h-3">
+        <div className="text-[8px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity self-center h-3 absolute bottom-0.5">
             {typeof element.atomicMass === 'string' ? element.atomicMass : element.atomicMass.toFixed(3)}
         </div>
       </div>
