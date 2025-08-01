@@ -53,13 +53,13 @@ const AtomViewer: React.FC<{ element: ElementData }> = ({ element }) => {
 
     const protonGeometry = new THREE.SphereGeometry(0.3, 16, 16);
     const protonMaterial = new THREE.MeshStandardMaterial({
-      color: 'hsl(var(--primary))',
+      color: '#0000FF', // Blue for protons
       roughness: 0.5,
       metalness: 0.2,
     });
     const neutronGeometry = new THREE.SphereGeometry(0.3, 16, 16);
     const neutronMaterial = new THREE.MeshStandardMaterial({
-      color: '#888888',
+      color: '#FF0000', // Red for neutrons
       roughness: 0.5,
       metalness: 0.2,
     });
@@ -90,7 +90,9 @@ const AtomViewer: React.FC<{ element: ElementData }> = ({ element }) => {
 
     // Electrons and Orbits
     const electronMaterial = new THREE.MeshStandardMaterial({
-      color: 'hsl(var(--accent))',
+      color: '#FFFFFF', // Bright white for electrons
+      emissive: '#FFFFFF',
+      emissiveIntensity: 0.5,
       roughness: 0.3,
       metalness: 0.1,
     });
