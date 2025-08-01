@@ -11,9 +11,6 @@ const nextConfig: NextConfig = {
   images: {
     domains: ['placehold.co'],
   },
-  experimental: {
-    allowedDevOrigins: ['https://*.cloudworkstations.dev'],
-  },
 };
 
 export default nextConfig;
