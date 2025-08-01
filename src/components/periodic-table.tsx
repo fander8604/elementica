@@ -65,7 +65,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
           <div className="text-[7px] font-bold">{element.atomicNumber}</div>
           <div className="text-sm font-bold leading-none">{element.symbol}</div>
           <div className="text-[6px] font-bold text-center -my-0.5">{element.name}</div>
-          <div className="text-[5px]">
+          <div className="text-[5px] font-bold">
             {typeof element.atomicMass === 'string' ? element.atomicMass : element.atomicMass.toFixed(3)}
           </div>
         </div>
