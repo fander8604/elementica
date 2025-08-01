@@ -12,6 +12,7 @@ import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const GetChemicalDiagramInputSchema = z.object({
+  substanceName: z.string().describe('The name of the chemical substance.'),
   chemicalFormula: z.string().describe('The chemical formula of the molecule.'),
 });
 export type GetChemicalDiagramInput = z.infer<typeof GetChemicalDiagramInputSchema>;
@@ -40,7 +41,7 @@ const getChemicalDiagramFlow = ai.defineFlow(
   async (input) => {
     const { media } = await ai.generate({
         model: 'googleai/gemini-2.0-flash-preview-image-generation',
-        prompt: `Generate a simple, clean, 2D chemical structure diagram for the molecule with the formula ${input.chemicalFormula}. The background should be white, and the diagram should be black.`,
+        prompt: `Generate a simple, clean, 2D chemical structure diagram for the substance ${input.substanceName} which has the formula ${input.chemicalFormula}. The background should be white, and the diagram should be black.`,
         config: {
             responseModalities: ['TEXT', 'IMAGE'],
         },

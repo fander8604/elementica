@@ -65,10 +65,11 @@ export default function ChemistryCalculatorPage() {
   const [moles, setMoles] = useState('');
   const [molecules, setMolecules] = useState('');
   
-  const [substanceName, setSubstanceName] = useState('');
+  const [substanceName, setSubstanceName] = useState('Água');
   const [isGeneratingFormula, setIsGeneratingFormula] = useState(false);
   const [isGeneratingDiagram, setIsGeneratingDiagram] = useState(false);
   const [diagramUrl, setDiagramUrl] = useState('');
+  const [lastCalculatedSubstance, setLastCalculatedSubstance] = useState('Água');
 
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState('molar-mass');
@@ -106,6 +107,7 @@ export default function ChemistryCalculatorPage() {
       const result = await getChemicalFormula({ substanceName });
       const newFormula = result.chemicalFormula;
       handleFormulaChange(newFormula);
+      setLastCalculatedSubstance(substanceName);
       setActiveTab('molar-mass'); // Switch to molar mass tab after getting the formula
     } catch (error) {
       console.error('Failed to get chemical formula:', error);
@@ -124,7 +126,7 @@ export default function ChemistryCalculatorPage() {
     setIsGeneratingDiagram(true);
     setDiagramUrl('');
     try {
-      const result = await getChemicalDiagram({ chemicalFormula: formula });
+      const result = await getChemicalDiagram({ chemicalFormula: formula, substanceName: lastCalculatedSubstance });
       setDiagramUrl(result.diagramDataUri);
     } catch (error) {
       console.error('Failed to generate diagram:', error);
@@ -205,7 +207,10 @@ export default function ChemistryCalculatorPage() {
                       id="formula-input"
                       placeholder="Ex: H2O, C6H12O6"
                       value={formula}
-                      onChange={(e) => handleFormulaChange(e.target.value)}
+                      onChange={(e) => {
+                        handleFormulaChange(e.target.value);
+                        setLastCalculatedSubstance(''); // Clear substance name if formula is manually changed
+                      }}
                       className="mt-1 text-lg"
                     />
                   </div>
