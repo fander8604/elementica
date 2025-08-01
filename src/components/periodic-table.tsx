@@ -20,6 +20,20 @@ const categoryColors: Record<string, string> = {
   unknown: 'bg-gray-400/80 dark:bg-gray-800/80',
 };
 
+const categoryNames: Record<string, string> = {
+  'alkali-metal': 'Metal Alcalino',
+  'alkaline-earth-metal': 'Metal Alcalinoterroso',
+  lanthanide: 'Lantanídeo',
+  actinide: 'Actinídeo',
+  'transition-metal': 'Metal de Transição',
+  'post-transition-metal': 'Metal Pós-transição',
+  metalloid: 'Metaloide',
+  'diatomic-nonmetal': 'Não-metal',
+  'noble-gas': 'Gás Nobre',
+  unknown: 'Desconhecido',
+};
+
+
 function getGridPosition(element: ElementData) {
   let { period, group } = element;
   
@@ -64,8 +78,8 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
         <div className="absolute inset-0 flex flex-col items-center justify-center p-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100 leading-tight">
           <div className="text-[7px] font-bold">{element.atomicNumber}</div>
           <div className="text-sm font-bold leading-none">{element.symbol}</div>
-          <div className="text-[6px] font-bold text-center">{element.name}</div>
-          <div className="text-[5px] font-bold">
+          <div className="text-[6px] font-bold text-center leading-none">{element.name}</div>
+          <div className="text-[5px] font-bold mt-0.5">
             {typeof element.atomicMass === 'string' ? element.atomicMass : element.atomicMass.toFixed(3)}
           </div>
         </div>
@@ -74,11 +88,24 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
   );
 }
 
+function Legend() {
+  return (
+    <div className="mt-8 flex flex-wrap justify-center gap-x-4 gap-y-2">
+      {Object.entries(categoryNames).map(([key, name]) => (
+        <div key={key} className="flex items-center gap-2">
+          <div className={`h-4 w-4 rounded ${categoryColors[key]}`} />
+          <span className="text-xs text-muted-foreground">{name}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function PeriodicTable() {
   const [selectedElement, setSelectedElement] = useState<ElementData | null>(null);
 
   return (
-    <div className="w-full max-w-7xl mx-auto flex justify-center p-2">
+    <div className="w-full max-w-7xl mx-auto flex flex-col items-center p-2">
       <div
         className="grid gap-1 justify-center"
         style={{
@@ -92,6 +119,8 @@ export function PeriodicTable() {
           ))}
       </div>
       
+      <Legend />
+
       <ElementDetail
         element={selectedElement}
         isOpen={!!selectedElement}
