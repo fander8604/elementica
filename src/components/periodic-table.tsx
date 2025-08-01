@@ -64,10 +64,10 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
         </div>
       </div>
       <div className="absolute inset-0 flex flex-col items-center justify-center p-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100">
-        <div className="text-xs font-bold">{element.atomicNumber}</div>
-        <div className="text-2xl font-bold leading-none">{element.symbol}</div>
-        <div className="text-[10px] font-bold text-center leading-tight truncate w-full mt-1">{element.name}</div>
-        <div className="text-[9px] mt-0.5">
+        <div className="text-[10px] font-bold">{element.atomicNumber}</div>
+        <div className="text-xl font-bold leading-none">{element.symbol}</div>
+        <div className="text-[8px] font-bold text-center leading-tight truncate w-full mt-1">{element.name}</div>
+        <div className="text-[7px] mt-0.5">
           {typeof element.atomicMass === 'string' ? element.atomicMass : element.atomicMass.toFixed(3)}
         </div>
       </div>
