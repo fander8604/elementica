@@ -26,7 +26,7 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
     <Button
       variant="ghost"
       style={{ gridColumn: element.group, gridRow: element.period }}
-      className={`pentagon h-24 w-20 md:h-28 md:w-24 p-1 flex flex-col items-center justify-center text-center relative
+      className={`octagon h-24 w-24 md:h-28 md:w-28 p-1 flex flex-col items-center justify-center text-center relative
         transition-all duration-300 ease-in-out transform
         hover:scale-110 hover:z-10 focus:scale-110 focus:z-10 focus:outline-none
         [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.2))]
@@ -49,43 +49,19 @@ function ElementTile({ element, onSelect }: { element: ElementData; onSelect: (e
 export function PeriodicTable() {
   const [selectedElement, setSelectedElement] = useState<ElementData | null>(null);
 
-  const lanthanides = elements.filter(e => e.category === 'lanthanide');
-  const actinides = elements.filter(e => e.category === 'actinide');
-
   return (
-    <div className="w-full max-w-7xl mx-auto">
+    <div className="w-full max-w-7xl mx-auto flex justify-center">
       <div
         className="grid gap-1 justify-center"
         style={{
-          gridTemplateColumns: 'repeat(18, minmax(0, 1fr))',
-          gridTemplateRows: 'repeat(7, minmax(0, 1fr))',
+          gridTemplateColumns: 'repeat(18, minmax(0, auto))',
+          gridTemplateRows: 'repeat(7, minmax(0, auto))',
         }}
       >
         {elements
-          .filter(e => e.category !== 'lanthanide' && e.category !== 'actinide')
           .map(element => (
             <ElementTile key={element.atomicNumber} element={element} onSelect={setSelectedElement} />
           ))}
-      </div>
-
-      <div className="mt-8 w-full max-w-5xl mx-auto">
-         <div
-            className="grid gap-1 justify-center"
-            style={{
-              gridTemplateColumns: 'repeat(15, minmax(0, 1fr))',
-            }}
-         >
-            {lanthanides.map((element, i) => (
-                <div key={element.atomicNumber} style={{ gridColumn: i + 1 }}>
-                     <ElementTile element={element} onSelect={setSelectedElement} />
-                </div>
-            ))}
-            {actinides.map((element, i) => (
-                <div key={element.atomicNumber} style={{ gridColumn: i + 1, gridRow: 2 }}>
-                     <ElementTile element={element} onSelect={setSelectedElement} />
-                </div>
-            ))}
-         </div>
       </div>
       
       <ElementDetail
