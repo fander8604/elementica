@@ -31,6 +31,7 @@ const prompt = ai.definePrompt({
   name: 'getChemicalFormulaPrompt',
   input: {schema: GetChemicalFormulaInputSchema},
   output: {schema: GetChemicalFormulaOutputSchema},
+  model: 'googleai/gemini-2.0-flash-preview',
   prompt: `You are an expert chemist. Your task is to provide the correct chemical formula for a given substance name.
 
   Substance Name: {{{substanceName}}}
